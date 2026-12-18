@@ -1,0 +1,8 @@
+{
+  "name": "study-journey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Study Journey — planejador de estudos (Vercel + Supabase)",
+  "engines": { "node": ">=18" },
+  "dependencies": { "@supabase/supabase-js": "^2.45.0" }
+}
