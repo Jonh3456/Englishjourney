@@ -1,0 +1,20 @@
+name: Duolingo Sync (Study Journey)
+
+# O plano gratuito do Vercel só roda cron 1x/dia (em horário impreciso).
+# Aqui o GitHub Actions chama a rota do app nos mesmos horários de antes.
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 19:30 (Brasília)
+    - cron: "30 2 * * *"    # 23:30 (Brasília)
+  workflow_dispatch: {}      # rodar manualmente em Actions > Run workflow
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar /api/duolingo
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/duolingo"
