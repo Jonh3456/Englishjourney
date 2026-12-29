@@ -1,5 +1,5 @@
 // Service worker: o app abre mesmo com conexão ruim. Rede primeiro; cache só como reserva.
-const CACHE = 'sj-v1';
+const CACHE = 'sj-v2-reorg';
 const SHELL = ['/', '/index.html', '/css/app.css', '/js/app.js', '/js/util.js', '/js/engine.js', '/js/store-local.js', '/js/store-cloud.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => {
