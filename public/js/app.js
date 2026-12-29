@@ -351,7 +351,7 @@ function viewToday() {
   const ws = addDays(today(), -dow(today())); let wk = '', wDone = 0, wTot = 0, maxDay = 1; const days = [];
   for (let i = 0; i < 7; i++) { const ds = iso(addDays(ws, i)), it = idx[ds] || [], t = it.reduce((a, x) => a + x.min, 0), dn = it.filter(x => x.done).reduce((a, x) => a + x.min, 0); days.push({ i, t, dn, ds }); wTot += t; wDone += dn; maxDay = Math.max(maxDay, t); }
   days.forEach(d => { wk += `<div class="${d.ds === t0 ? 'today' : ''}"><i style="height:${Math.max(8, d.t / maxDay * 64)}px"><b style="height:${d.t ? d.dn / d.t * 100 : 0}%"></b></i>${DAYS[d.i]}</div>`; });
-  const stt = S.profile.settings || {}, startISO = stt.startDate || t0, endISO = stt.period ? periodEndISO(startISO, stt.period) : t0;
+  const stt = S.profile.settings || {}, startISO = stt.startDate || t0, endISO = S.sessions.length ? S.sessions.reduce((max, x) => x.date > max ? x.date : max, startISO) : (stt.period ? periodEndISO(startISO, stt.period) : t0);
   const planDone = S.sessions.filter(x => x.done).length;
   const upcoming = S.sessions.filter(p => p.date > t0 && !p.done).slice(0, 4);
   const overdue = S.sessions.filter(p => p.date < t0 && !p.done), lateShow = overdue.slice(-3).reverse();
